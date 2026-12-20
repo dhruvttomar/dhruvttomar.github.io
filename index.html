@@ -138,6 +138,22 @@
       line-height: 1.45;
     }
 
+    .card .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .card .tag{
+      font-size: 12px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
     .grid2{
       display: grid;
       gap: 14px;
@@ -268,16 +284,21 @@
         <img class="avatar" src="headshot.jpg" alt="Dhruv Tomar" />
         <h1 class="name">Dhruv Tomar</h1>
       </div>
-      <p class="subtitle">EE + CS @ University of Michigan Ann-Arbor, Core Contributor @ Cactus</p>
-      <p class="intro">Freshman at the University of Michigan studying Electrical Engineering and Computer Science through the College of Engineering. Interested in AI hardware and Embedded systems. Feel free to reach out.</p>
+      <p class="subtitle">EE + CS @ University of Michigan Ann Arbor, Core Contributor @ Cactus</p>
+      <p class="intro">Freshman at the University of Michigan studying Electrical Engineering and Computer Science through the College of Engineering. Interested in AI hardware and embedded systems. Feel free to reach out.</p>
     </header>
+
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div class="grid2" id="project_cards"></div>
+    </section>
 
     <section class="section" aria-labelledby="done">
       <h2 id="done">Highlights</h2>
       <ul class="bullets">
-        <li class="bullet"><span class="arrow">-</span><span>Built custom AI assitant "Jarvis" to help automate everyday tasks</span></li>
+        <li class="bullet"><span class="arrow">-</span><span>Built custom AI assistant "Jarvis" to help automate everyday tasks</span></li>
         <li class="bullet"><span class="arrow">-</span><span>Helped write document scripts in Python and Javascript for Tokio Marine as an Intern </span></li>
-        <li class="bullet"><span class="arrow">-</span><span>Worked as a philantropist through Humble Beginnings @ Michigan donating to homeless shelters</span></li>
+        <li class="bullet"><span class="arrow">-</span><span>Worked as a philanthropist through Humble Beginnings @ Michigan donating to homeless shelters</span></li>
       </ul>
     </section>
 
@@ -298,12 +319,39 @@
     </section>
 
     <footer>
-      <div class="tiny">email: <a href="mailto:you@example.com">dhruvttomar@gmail.com</a></div>
-      <div class="tiny">© <span id="year"></span>Dhruv Tomar</div>
+      <div class="tiny">email: <a href="mailto:dhruvttomar@gmail.com">dhruvttomar@gmail.com</a></div>
+      <div class="tiny">© <span id="year"></span> Dhruv Tomar</div>
     </footer>
   </main>
 
   <script>
+    const projects = [
+      {
+        title: "NASDAQ ITCH Parser",
+        url: "https://github.com/dhruvttomar/fpga--rtl-projects/tree/main/07-itch-parser",
+        desc: "FPGA parser for ITCH 5.0 market data: message framing, field extraction, and an order book that tracks best bid and ask.",
+        tags: ["SystemVerilog", "FPGA", "In progress"]
+      },
+      {
+        title: "INT8 AI Accelerator",
+        url: "https://github.com/dhruvttomar/fpga--rtl-projects/tree/main/08-ai-accelerator",
+        desc: "Matrix multiply accelerator built from MAC units into a 4×4 systolic array with a GEMM controller, verified on random 8×8 matrices.",
+        tags: ["SystemVerilog", "FPGA", "In progress"]
+      },
+      {
+        title: "RISC-V CPU",
+        url: "https://github.com/dhruvttomar/fpga--rtl-projects/tree/main/06-riscv-rv32i",
+        desc: "Single-cycle RV32I processor with memory-mapped UART, closing timing at 100 MHz and running on an Artix-7 FPGA.",
+        tags: ["SystemVerilog", "RV32I", "On hardware"]
+      },
+      {
+        title: "GPU Monte Carlo Options Pricer",
+        url: "https://github.com/dhruvttomar/GPU-Monte-Carlo-Options-Pricer",
+        desc: "Prices European and Asian options on the GPU with antithetic variates and shared-memory reductions, compared against a CPU baseline.",
+        tags: ["CUDA", "OpenCL", "C++"]
+      }
+    ]
+
     const past = [
       { title: "Core Contributor @ Cactus (YC S25)", url: "https://www.cactuscompute.com/", desc: "Kernels and runtimes for local inference." },
       { title: "Hardware Intern @ Kostal of North America", url: "https://www.kostal.com/de/", desc: "I2C hall sensor development" },
@@ -312,7 +360,7 @@
 
     const current = [
       { title: "School", url: "https://www.engin.umich.edu/", desc: "University of Michigan College of Engineering" },
-      { title: "Community", url: "https://humblebeginningsofmi.org/", desc: "Communities through volunteering and philantropy" },
+      { title: "Community", url: "https://humblebeginningsofmi.org/", desc: "Communities through volunteering and philanthropy" },
       { title: "Github", url: "https://github.com/dhruvttomar", desc: "Some of the projects I've worked on" }
     ]
 
@@ -323,57 +371,11 @@
       { title: "Collecting", desc: "Vinyls, Colognes, Gemstones, HotWheels " }
     ]
 
-    const shots = [
-      { label: "First Demo Day", text: "Showing off a project." },
-      { label: "Trip", text: "A small note from a place you liked." },
-      { label: "Dinner", text: "A builder night with friends." },
-      { label: "New City", text: "Got a memorable meal." },
-      { label: "Game Day", text: "A win you will remember." },
-      { label: "Summer", text: "A season of learning." }
-    ]
 
+    const el_projects = document.getElementById("project_cards")
     const el_past = document.getElementById("past_cards")
     const el_current = document.getElementById("current_cards")
     const el_passions = document.getElementById("passion_cards")
-    const el_scroller = document.getElementById("scroller")
-    if(el_scroller){
-      el_scroller.innerHTML = shots.map((s, i) => `
-        <article class="shot" aria-label="snapshot ${i + 1}">
-          <div class="media">IMAGE</div>
-          <div class="meta">
-            <div class="h">${s.label}</div>
-            <div class="p">${s.text}</div>
-          </div>
-        </article>
-      `).join("")
-
-      let down = false
-      let start_x = 0
-      let start_left = 0
-
-      el_scroller.addEventListener("mousedown", (e) => {
-        down = true
-        start_x = e.pageX
-        start_left = el_scroller.scrollLeft
-      })
-
-      window.addEventListener("mouseup", () => { down = false })
-
-      el_scroller.addEventListener("mouseleave", () => { down = false })
-
-      el_scroller.addEventListener("mousemove", (e) => {
-        if(!down) return
-        e.preventDefault()
-        const dx = e.pageX - start_x
-        el_scroller.scrollLeft = start_left - dx
-      })
-
-      el_scroller.tabIndex = 0
-      el_scroller.addEventListener("keydown", (e) => {
-        if(e.key === "ArrowRight") el_scroller.scrollLeft += 80
-        if(e.key === "ArrowLeft") el_scroller.scrollLeft -= 80
-      })
-    }
 
     function cardHTML(item){
       return `
@@ -383,6 +385,14 @@
         </a>
       `
     }
+
+    el_projects.innerHTML = projects.map(p => `
+      <a class="card" href="${p.url}" target="_blank" rel="noreferrer">
+        <div class="title">${p.title}</div>
+        <div class="desc">${p.desc}</div>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      </a>
+    `).join("")
 
     el_past.innerHTML = past.map(cardHTML).join("")
     el_current.innerHTML = current.map(cardHTML).join("")
@@ -394,46 +404,7 @@
       </div>
     `).join("")
 
-    el_scroller.innerHTML = shots.map((s, i) => `
-      <article class="shot" aria-label="snapshot ${i + 1}">
-        <div class="media">IMAGE</div>
-        <div class="meta">
-          <div class="h">${s.label}</div>
-          <div class="p">${s.text}</div>
-        </div>
-      </article>
-    `).join("")
-
     document.getElementById("year").textContent = new Date().getFullYear()
-
-    // Drag to scroll
-    let down = false
-    let start_x = 0
-    let start_left = 0
-
-    el_scroller.addEventListener("mousedown", (e) => {
-      down = true
-      start_x = e.pageX
-      start_left = el_scroller.scrollLeft
-    })
-
-    window.addEventListener("mouseup", () => { down = false })
-
-    el_scroller.addEventListener("mouseleave", () => { down = false })
-
-    el_scroller.addEventListener("mousemove", (e) => {
-      if(!down) return
-      e.preventDefault()
-      const dx = e.pageX - start_x
-      el_scroller.scrollLeft = start_left - dx
-    })
-
-    // Keyboard support
-    el_scroller.tabIndex = 0
-    el_scroller.addEventListener("keydown", (e) => {
-      if(e.key === "ArrowRight") el_scroller.scrollLeft += 80
-      if(e.key === "ArrowLeft") el_scroller.scrollLeft -= 80
-    })
   </script>
 </body>
 </html>
